@@ -4,51 +4,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My To-Do App</title>
+    <title>Login Authentication System</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <div class="container">
 
-        <header>
-            <h1>My To-Do List</h1>
-            <p>Organize your day, one task at a time.</p>
-        </header>
+        <!-- Registration Form -->
+        <div class="form-box" id="registerBox">
+            <h1>Create Account</h1>
+            <p class="subtitle">Register to get started</p>
 
-        <div class="task-input">
-            <input type="text" id="taskInput" placeholder="Enter a new task...">
-            <button id="addTaskBtn">+ Add Task</button>
+            <form id="registerForm">
+                <input type="text" id="registerName"
+                    placeholder="Full Name" required>
+
+                <input type="email" id="registerEmail"
+                    placeholder="Email Address" required>
+
+                <input type="password" id="registerPassword"
+                    placeholder="Password" required>
+
+                <input type="password" id="confirmPassword"
+                    placeholder="Confirm Password" required>
+
+                <button type="submit">Register</button>
+            </form>
+
+            <p id="registerMessage" class="message"></p>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" id="showLogin">Login</a>
+            </p>
         </div>
 
-        <div class="task-summary">
-            <div class="summary-card">
-                <h2 id="totalCount">0</h2>
-                <p>Total Tasks</p>
-            </div>
+        <!-- Login Form -->
+        <div class="form-box hidden" id="loginBox">
+            <h1>Welcome Back!</h1>
+            <p class="subtitle">Login to your account</p>
 
-            <div class="summary-card">
-                <h2 id="pendingCount">0</h2>
-                <p>Pending</p>
-            </div>
+            <form id="loginForm">
+                <input type="email" id="loginEmail"
+                    placeholder="Email Address" required>
 
-            <div class="summary-card">
-                <h2 id="completedCount">0</h2>
-                <p>Completed</p>
-            </div>
+                <input type="password" id="loginPassword"
+                    placeholder="Password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="loginMessage" class="message"></p>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" id="showRegister">Register</a>
+            </p>
         </div>
 
-        <section class="task-section">
-            <h2>Pending Tasks</h2>
-            <ul id="pendingTasks" class="task-list"></ul>
-            <p id="pendingEmpty" class="empty-message">No pending tasks!</p>
-        </section>
-
-        <section class="task-section">
-            <h2>Completed Tasks</h2>
-            <ul id="completedTasks" class="task-list"></ul>
-            <p id="completedEmpty" class="empty-message">No completed tasks yet!</p>
-        </section>
+        <!-- Dashboard -->
+        <div class="dashboard hidden" id="dashboard">
+            <h1>Dashboard</h1>
+            <h2 id="welcomeMessage"></h2>
+            <p>You have successfully logged in!</p>
+            <button id="logoutBtn">Logout</button>
+        </div>
 
     </div>
 

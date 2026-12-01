@@ -1,126 +1,190 @@
 
-const taskInput = document.getElementById("taskInput");
-const addTaskBtn = document.getElementById("addTaskBtn");
+// Get HTML elements
+const registerBox = document.getElementById("registerBox");
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
 
-const pendingTasks = document.getElementById("pendingTasks");
-const completedTasks = document.getElementById("completedTasks");
+const registerForm = document.getElementById("registerForm");
+const loginForm = document.getElementById("loginForm");
 
-const totalCount = document.getElementById("totalCount");
-const pendingCount = document.getElementById("pendingCount");
-const completedCount = document.getElementById("completedCount");
+const registerMessage = document.getElementById("registerMessage");
+const loginMessage = document.getElementById("loginMessage");
 
-const pendingEmpty = document.getElementById("pendingEmpty");
-const completedEmpty = document.getElementById("completedEmpty");
+const showLogin = document.getElementById("showLogin");
+const showRegister = document.getElementById("showRegister");
 
-let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+const logoutBtn = document.getElementById("logoutBtn");
 
-function saveTasks() {
-    localStorage.setItem("myTasks", JSON.stringify(tasks));
+// Switch between forms
+showLogin.addEventListener("click", (event) => {
+    event.preventDefault();
+    registerBox.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+    registerMessage.textContent = "";
+    loginMessage.textContent = "";
+});
+
+showRegister.addEventListener("click", (event) => {
+    event.preventDefault();
+    loginBox.classList.add("hidden");
+    registerBox.classList.remove("hidden");
+    loginMessage.textContent = "";
+    registerMessage.textContent = "";
+});
+
+// Get registered users
+function getUsers() {
+    return JSON.parse(localStorage.getItem("users")) || [];
 }
 
-function updateCounts() {
-    const completed = tasks.filter(task => task.completed).length;
-    const pending = tasks.length - completed;
-
-    totalCount.textContent = tasks.length;
-    pendingCount.textContent = pending;
-    completedCount.textContent = completed;
-
-    pendingEmpty.style.display = pending === 0 ? "block" : "none";
-    completedEmpty.style.display = completed === 0 ? "block" : "none";
+// Save users
+function saveUsers(users) {
+    localStorage.setItem("users", JSON.stringify(users));
 }
 
-function renderTasks() {
-    pendingTasks.innerHTML = "";
-    completedTasks.innerHTML = "";
+// SHA-256 password hashing
+async function hashPassword(password) {
+    const data = new TextEncoder().encode(password);
+    const hash = await crypto.subtle.digest("SHA-256", data);
 
-    tasks.forEach(task => {
-        const li = document.createElement("li");
-        li.className = "task-item";
-
-        if (task.completed) {
-            li.classList.add("completed");
-        }
-
-        const taskText = document.createElement("span");
-        taskText.className = "task-text";
-        taskText.textContent = task.text;
-
-        const actions = document.createElement("div");
-        actions.className = "task-actions";
-
-        const completeBtn = document.createElement("button");
-        completeBtn.className = "complete-btn";
-        completeBtn.textContent = task.completed ? "Undo" : "Done";
-        completeBtn.addEventListener("click", () => {
-            task.completed = !task.completed;
-            saveAndRender();
-        });
-
-        const editBtn = document.createElement("button");
-        editBtn.className = "edit-btn";
-        editBtn.textContent = "Edit";
-        editBtn.addEventListener("click", () => {
-            const updatedText = prompt("Edit your task:", task.text);
-
-            if (updatedText !== null && updatedText.trim() !== "") {
-                task.text = updatedText.trim();
-                saveAndRender();
-            }
-        });
-
-        const deleteBtn = document.createElement("button");
-        deleteBtn.className = "delete-btn";
-        deleteBtn.textContent = "Delete";
-        deleteBtn.addEventListener("click", () => {
-            tasks = tasks.filter(item => item.id !== task.id);
-            saveAndRender();
-        });
-
-        actions.append(completeBtn, editBtn, deleteBtn);
-        li.append(taskText, actions);
-
-        if (task.completed) {
-            completedTasks.appendChild(li);
-        } else {
-            pendingTasks.appendChild(li);
-        }
-    });
-
-    updateCounts();
+    return Array.from(new Uint8Array(hash))
+        .map(byte => byte.toString(16).padStart(2, "0"))
+        .join("");
 }
 
-function addTask() {
-    const text = taskInput.value.trim();
+// Password validation
+function isValidPassword(password) {
+    return password.length >= 8 && /\d/.test(password);
+}
 
-    if (text === "") {
-        alert("Please enter a task!");
+// Registration
+registerForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = document.getElementById("registerName").value.trim();
+    const email = document.getElementById("registerEmail").value.trim().toLowerCase();
+    const password = document.getElementById("registerPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    registerMessage.style.color = "#d93025";
+
+    if (!name || !email || !password || !confirmPassword) {
+        registerMessage.textContent = "Please fill in all fields.";
         return;
     }
 
-    tasks.push({
-        id: Date.now(),
-        text: text,
-        completed: false,
-        createdAt: new Date().toLocaleString()
-    });
+    if (!isValidPassword(password)) {
+        registerMessage.textContent =
+            "Password must have at least 8 characters and one number.";
+        return;
+    }
 
-    taskInput.value = "";
-    saveAndRender();
-    taskInput.focus();
-}
+    if (password !== confirmPassword) {
+        registerMessage.textContent = "Passwords do not match.";
+        return;
+    }
 
-function saveAndRender() {
-    saveTasks();
-    renderTasks();
-}
+    const users = getUsers();
 
-addTaskBtn.addEventListener("click", addTask);
+    const existingUser = users.find(user => user.email === email);
 
-taskInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        addTask();
+    if (existingUser) {
+        registerMessage.textContent = "This email is already registered.";
+        return;
+    }
+
+    try {
+        const passwordHash = await hashPassword(password);
+
+        users.push({
+            name: name,
+            email: email,
+            passwordHash: passwordHash
+        });
+
+        saveUsers(users);
+
+        registerMessage.style.color = "green";
+        registerMessage.textContent =
+            "Registration successful! Please login.";
+
+        registerForm.reset();
+    } catch (error) {
+        registerMessage.textContent =
+            "Security feature unavailable. Please use Live Server.";
     }
 });
 
-renderTasks();
+// Login
+loginForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    loginMessage.style.color = "#d93025";
+
+    try {
+        const passwordHash = await hashPassword(password);
+        const users = getUsers();
+
+        const user = users.find(item =>
+            item.email === email &&
+            item.passwordHash === passwordHash
+        );
+
+        if (!user) {
+            loginMessage.textContent = "Invalid email or password.";
+            return;
+        }
+
+        // Create login session
+        sessionStorage.setItem("loggedInEmail", user.email);
+
+        loginForm.reset();
+        loginMessage.textContent = "";
+
+        showDashboard(user);
+    } catch (error) {
+        loginMessage.textContent =
+            "Login unavailable. Please use Live Server.";
+    }
+});
+
+// Show dashboard
+function showDashboard(user) {
+    registerBox.classList.add("hidden");
+    loginBox.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + user.name + "!";
+}
+
+// Logout
+logoutBtn.addEventListener("click", () => {
+    sessionStorage.removeItem("loggedInEmail");
+
+    dashboard.classList.add("hidden");
+    loginBox.classList.remove("hidden");
+
+    loginMessage.textContent = "";
+});
+
+// Restore active session after page refresh
+function checkSession() {
+    const email = sessionStorage.getItem("loggedInEmail");
+
+    if (!email) return;
+
+    const users = getUsers();
+    const user = users.find(item => item.email === email);
+
+    if (user) {
+        showDashboard(user);
+    } else {
+        sessionStorage.removeItem("loggedInEmail");
+    }
+}
+
+checkSession();
