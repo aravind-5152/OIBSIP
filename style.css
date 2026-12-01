@@ -6,82 +6,142 @@
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: linear-gradient(135deg, #667eea, #764ba2);
-    font-family: Arial, sans-serif;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
 }
 
-.calculator {
-    width: 320px;
-    padding: 20px;
-    background: #222;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+.hero {
+    background: linear-gradient(135deg, #14213d, #1d3557);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #fca311;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 12px;
 }
 
 h2 {
+    color: #14213d;
+    margin-bottom: 20px;
+    font-size: 27px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.profile img {
+    width: 260px;
+    max-width: 40%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.profile p {
+    margin-bottom: 12px;
+}
+
+.achievements {
+    background: #eaf1fb;
+}
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.achievement-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #fca311;
+}
+
+.achievement-card h3 {
+    color: #1d3557;
+    margin-bottom: 10px;
+}
+
+.timeline {
+    background: white;
+}
+
+.timeline-item {
+    border-left: 3px solid #fca311;
+    padding: 5px 0 15px 20px;
+    margin-left: 10px;
+}
+
+.timeline-item span {
+    color: #e76f00;
+    font-weight: bold;
+}
+
+.quote {
+    background: #14213d;
     color: white;
     text-align: center;
-    margin-bottom: 20px;
 }
 
-#display {
-    width: 100%;
-    height: 65px;
-    margin-bottom: 15px;
-    padding: 10px;
-    border: none;
-    border-radius: 8px;
-    background: #eee;
-    color: #222;
-    font-size: 28px;
-    text-align: right;
+.quote blockquote {
+    font-size: 23px;
+    font-style: italic;
+    margin-bottom: 12px;
 }
 
-.buttons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+.quote p {
+    color: #fca311;
+    font-weight: bold;
 }
 
-button {
-    height: 55px;
-    border: none;
-    border-radius: 8px;
-    background: #444;
+footer {
+    background: #0b132b;
     color: white;
-    font-size: 20px;
-    cursor: pointer;
-    transition: 0.2s;
+    text-align: center;
+    padding: 20px;
 }
 
-button:hover {
-    background: #666;
-}
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: 30px;
+    }
 
-.operator {
-    background: #ff9500;
-}
+    .profile {
+        flex-direction: column;
+    }
 
-.special {
-    background: #777;
-}
+    .profile img {
+        max-width: 100%;
+        width: 220px;
+    }
 
-.equal {
-    background: #2196f3;
-    grid-row: span 2;
-    height: auto;
-}
-
-.zero {
-    grid-column: span 2;
-}
-
-@media (max-width: 400px) {
-    .calculator {
-        width: 90%;
+    .achievement-list {
+        grid-template-columns: 1fr;
     }
 }
