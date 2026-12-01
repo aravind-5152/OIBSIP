@@ -6,142 +6,181 @@
 }
 
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background: #f4f7fb;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    padding: 40px 15px;
     color: #333;
-    line-height: 1.7;
 }
 
-.hero {
-    background: linear-gradient(135deg, #14213d, #1d3557);
-    color: white;
-    text-align: center;
-    padding: 65px 20px;
-}
-
-.hero h1 {
-    font-size: 42px;
-    margin-bottom: 10px;
-}
-
-.tagline {
-    font-size: 18px;
-    color: #fca311;
-}
-
-main {
-    max-width: 1000px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-section {
-    margin-bottom: 30px;
+.container {
+    max-width: 750px;
+    margin: auto;
+    background: #fff;
     padding: 30px;
-    border-radius: 12px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-h2 {
-    color: #14213d;
-    margin-bottom: 20px;
-    font-size: 27px;
+header {
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-.profile {
+header h1 {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #777;
+}
+
+.task-input {
     display: flex;
-    align-items: center;
-    gap: 30px;
-    background: white;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    gap: 10px;
+    margin-bottom: 25px;
 }
 
-.profile img {
-    width: 260px;
-    max-width: 40%;
-    border-radius: 12px;
-    object-fit: cover;
+.task-input input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
 }
 
-.profile p {
-    margin-bottom: 12px;
+.task-input input:focus {
+    border-color: #667eea;
 }
 
-.achievements {
-    background: #eaf1fb;
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
 }
 
-.achievement-list {
+#addTaskBtn {
+    padding: 14px 20px;
+    background: #667eea;
+    color: white;
+}
+
+#addTaskBtn:hover {
+    background: #5366d5;
+}
+
+.task-summary {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 15px;
+    margin-bottom: 30px;
 }
 
-.achievement-card {
-    background: white;
-    padding: 20px;
+.summary-card {
+    text-align: center;
+    padding: 18px 10px;
+    background: #f2f4ff;
     border-radius: 10px;
-    border-left: 4px solid #fca311;
 }
 
-.achievement-card h3 {
-    color: #1d3557;
+.summary-card h2 {
+    color: #667eea;
+    font-size: 26px;
+}
+
+.summary-card p {
+    color: #666;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.task-section {
+    margin-top: 25px;
+}
+
+.task-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f8f9fc;
+    padding: 12px;
+    border-radius: 8px;
     margin-bottom: 10px;
 }
 
-.timeline {
-    background: white;
+.task-text {
+    flex: 1;
+    overflow-wrap: anywhere;
 }
 
-.timeline-item {
-    border-left: 3px solid #fca311;
-    padding: 5px 0 15px 20px;
-    margin-left: 10px;
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    color: #999;
 }
 
-.timeline-item span {
-    color: #e76f00;
-    font-weight: bold;
+.task-actions {
+    display: flex;
+    gap: 6px;
 }
 
-.quote {
-    background: #14213d;
+.task-actions button {
+    padding: 7px 10px;
     color: white;
-    text-align: center;
 }
 
-.quote blockquote {
-    font-size: 23px;
+.complete-btn {
+    background: #28a745;
+}
+
+.edit-btn {
+    background: #f0ad4e;
+}
+
+.delete-btn {
+    background: #dc3545;
+}
+
+.empty-message {
+    color: #999;
     font-style: italic;
-    margin-bottom: 12px;
+    font-size: 14px;
 }
 
-.quote p {
-    color: #fca311;
-    font-weight: bold;
-}
-
-footer {
-    background: #0b132b;
-    color: white;
-    text-align: center;
-    padding: 20px;
-}
-
-@media (max-width: 700px) {
-    .hero h1 {
-        font-size: 30px;
+@media (max-width: 500px) {
+    .container {
+        padding: 20px;
     }
 
-    .profile {
+    .task-input {
         flex-direction: column;
     }
 
-    .profile img {
-        max-width: 100%;
-        width: 220px;
+    #addTaskBtn {
+        width: 100%;
     }
 
-    .achievement-list {
-        grid-template-columns: 1fr;
+    .task-item {
+        flex-wrap: wrap;
+    }
+
+    .task-actions {
+        width: 100%;
+        justify-content: flex-end;
     }
 }
+
