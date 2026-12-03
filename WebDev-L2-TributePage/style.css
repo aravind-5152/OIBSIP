@@ -1,0 +1,147 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f7fb;
+    color: #333;
+    line-height: 1.7;
+}
+
+.hero {
+    background: linear-gradient(135deg, #14213d, #1d3557);
+    color: white;
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #fca311;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 0 20px;
+}
+
+section {
+    margin-bottom: 30px;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+h2 {
+    color: #14213d;
+    margin-bottom: 20px;
+    font-size: 27px;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.profile img {
+    width: 260px;
+    max-width: 40%;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.profile p {
+    margin-bottom: 12px;
+}
+
+.achievements {
+    background: #eaf1fb;
+}
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.achievement-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #fca311;
+}
+
+.achievement-card h3 {
+    color: #1d3557;
+    margin-bottom: 10px;
+}
+
+.timeline {
+    background: white;
+}
+
+.timeline-item {
+    border-left: 3px solid #fca311;
+    padding: 5px 0 15px 20px;
+    margin-left: 10px;
+}
+
+.timeline-item span {
+    color: #e76f00;
+    font-weight: bold;
+}
+
+.quote {
+    background: #14213d;
+    color: white;
+    text-align: center;
+}
+
+.quote blockquote {
+    font-size: 23px;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.quote p {
+    color: #fca311;
+    font-weight: bold;
+}
+
+footer {
+    background: #0b132b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .profile {
+        flex-direction: column;
+    }
+
+    .profile img {
+        max-width: 100%;
+        width: 220px;
+    }
+
+    .achievement-list {
+        grid-template-columns: 1fr;
+    }
+}
