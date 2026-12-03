@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My To-Do App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>My To-Do List</h1>
+            <p>Organize your day, one task at a time.</p>
+        </header>
+
+        <div class="task-input">
+            <input type="text" id="taskInput" placeholder="Enter a new task...">
+            <button id="addTaskBtn">+ Add Task</button>
+        </div>
+
+        <div class="task-summary">
+            <div class="summary-card">
+                <h2 id="totalCount">0</h2>
+                <p>Total Tasks</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="pendingCount">0</h2>
+                <p>Pending</p>
+            </div>
+
+            <div class="summary-card">
+                <h2 id="completedCount">0</h2>
+                <p>Completed</p>
+            </div>
+        </div>
+
+        <section class="task-section">
+            <h2>Pending Tasks</h2>
+            <ul id="pendingTasks" class="task-list"></ul>
+            <p id="pendingEmpty" class="empty-message">No pending tasks!</p>
+        </section>
+
+        <section class="task-section">
+            <h2>Completed Tasks</h2>
+            <ul id="completedTasks" class="task-list"></ul>
+            <p id="completedEmpty" class="empty-message">No completed tasks yet!</p>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
